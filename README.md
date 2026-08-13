@@ -67,7 +67,6 @@ Este proyecto es una **landing page educativa interactiva** que explora los fund
 **Angelo David Ramos Pulgar** alias **Nathan**
 
 - Estudiante de Fundamentos de IA y Big Data en la Comunicación
-- U25238904@utp.edu.pe
 - Analista BI en formación
 
 ---
