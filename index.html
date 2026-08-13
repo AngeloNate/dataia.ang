@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentos de IA y Big Data en la Comunicaci&oacute;n &mdash; Semana 1</title>
+<style>
+/* ========== AURORA & ETEREO ========== */
+:root {
+  --aurora-lavanda: #C5CAE9;
+  --aurora-rosa: #F8BBD0;
+  --aurora-menta: #B2DFDB;
+  --aurora-azul: #E8EAF6;
+  --aurora-dorado: #FFF8E1;
+  --texto-principal: #37474F;
+  --texto-suave: #78909C;
+  --blanco: #FFFFFF;
+  --sombra-suave: rgba(55, 71, 79, 0.06);
+  --alerta-suave: #FFECB3;
+  --alerta-texto: #5D4037;
+  --ok-suave: #C8E6C9;
+  --ok-texto: #2E7D32;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  color: var(--texto-principal);
+  background: var(--blanco);
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  overflow-x: hidden;
+}
+
+/* Aurora background layers */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(197,202,233,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(248,187,208,0.25) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 45% at 50% 80%, rgba(178,223,219,0.30) 0%, transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 40%, #FFFFFF 100%);
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  margin-bottom: 2.5rem;
+  text-align: center;
+  color: var(--texto-principal);
+}
+h3 { font-size: clamp(1.1rem, 2vw, 1.35rem); font-weight: 500; }
+p { font-size: 1.05rem; max-width: 65ch; }
+
+/* Sections */
+section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem;
+  position: relative;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 30%, rgba(197,202,233,0.5) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 70% 60%, rgba(248,187,208,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 38% at 30% 70%, rgba(178,223,219,0.4) 0%, transparent 50%);
+  z-index: -1;
+}
+.hero h1 {
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #546E7A 0%, #78909C 50%, #90A4AE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero .subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--texto-suave);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+}
+.hero .hook {
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  font-weight: 500;
+  color: var(--texto-principal);
+  padding: 1.2rem 2.5rem;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.8);
+  box-shadow: 0 8px 32px var(--sombra-suave);
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Glass card base */
+.glass-card {
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 24px;
+  box-shadow: 0 4px 24px var(--sombra-suave);
+  padding: 2rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.glass-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(55,71,79,0.1);
+}
+
+/* Definition section */
+.def-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.def-section .glass-card {
+  max-width: 800px;
+  width: 100%;
+  padding: 3rem 2.5rem;
+}
+.def-section p {
+  font-size: 1.15rem;
+  color: var(--texto-principal);
+  line-height: 2;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--aurora-lavanda), var(--aurora-rosa), var(--aurora-menta));
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 3rem 2rem;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.4rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 3px solid var(--aurora-lavanda);
+  box-shadow: 0 0 0 4px rgba(197,202,233,0.2);
+}
+.timeline-item h3 {
+  color: var(--texto-principal);
+  margin-bottom: 0.5rem;
+}
+.timeline-item p {
+  color: var(--texto-suave);
+  font-size: 1rem;
+}
+
+/* Grid layouts */
+.grid-4, .grid-3, .grid-9 {
+  display: grid;
+  gap: 1.5rem;
+}
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-9 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* Cards */
+.card {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.75);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 20px var(--sombra-suave);
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(55,71,79,0.12);
+}
+.card .icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--aurora-lavanda), var(--aurora-rosa));
+  color: var(--texto-principal);
+}
+.card .icon svg { width: 28px; height: 28px; }
+.card h3 { margin-bottom: 0.75rem; color: var(--texto-principal); }
+.card p {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  line-height: 1.7;
+  max-width: none;
+}
+
+/* Tool cards (interactive) */
+.tool-card {
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.tool-card .example {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(120,144,156,0.15);
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  font-style: italic;
+}
+.tool-card .task {
+  font-weight: 500;
+  color: var(--texto-principal);
+  margin-bottom: 0.5rem;
+}
+
+/* Alert cards */
+.alert-card {
+  background: linear-gradient(135deg, rgba(255,236,179,0.5), rgba(255,224,178,0.4));
+  border: 1px solid rgba(255,183,77,0.3);
+}
+.alert-card .icon {
+  background: linear-gradient(135deg, #FFE082, #FFCC80);
+}
+.alert-card .recommendation {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.6);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: var(--alerta-texto);
+  backdrop-filter: blur(8px);
+}
+
+/* Practice blocks */
+.practice-block {
+  padding: 2.5rem;
+  border-radius: 24px;
+  margin-bottom: 2rem;
+}
+.practice-good {
+  background: linear-gradient(135deg, rgba(200,230,201,0.4), rgba(178,223,219,0.35));
+  border: 1px solid rgba(129,199,132,0.3);
+}
+.practice-bad {
+  background: linear-gradient(135deg, rgba(255,205,210,0.4), rgba(255,224,178,0.35));
+  border: 1px solid rgba(239,154,154,0.3);
+}
+.practice-block h3 {
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.practice-block ul {
+  list-style: none;
+  padding: 0;
+}
+.practice-block li {
+  padding: 0.6rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 1rem;
+  color: var(--texto-principal);
+}
+.practice-good li::before {
+  content: '\2713';
+  position: absolute;
+  left: 0;
+  color: #4CAF50;
+  font-weight: 700;
+}
+.practice-bad li::before {
+  content: '\26A0';
+  position: absolute;
+  left: 0;
+  color: #FF9800;
+  font-weight: 700;
+}
+
+/* Privacy note */
+.privacy-note {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, rgba(197,202,233,0.3), rgba(178,223,219,0.25));
+  border-radius: 16px;
+  border: 1px solid rgba(197,202,233,0.4);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.privacy-note svg {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  color: #5C6BC0;
+}
+.privacy-note p {
+  font-size: 0.95rem;
+  color: var(--texto-principal);
+}
+
+/* UNESCO principles */
+.unesco-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.unesco-card {
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+.unesco-card .principle-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--aurora-lavanda), var(--aurora-menta));
+  box-shadow: 0 4px 16px rgba(197,202,233,0.3);
+}
+.unesco-card .principle-icon svg { width: 30px; height: 30px; }
+
+/* Reflection */
+.reflection {
+  text-align: center;
+  padding: 5rem 2rem;
+}
+.reflection .quote {
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--texto-principal);
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 2;
+  padding: 2.5rem;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.7);
+  box-shadow: 0 8px 32px var(--sombra-suave);
+}
+
+/* Divider */
+.section-divider {
+  height: 1px;
+  max-width: 200px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--aurora-lavanda), var(--aurora-rosa), transparent);
+  border: none;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-weight: 300;
+  background: linear-gradient(180deg, transparent, rgba(197,202,233,0.15));
+  border-top: 1px solid rgba(197,202,233,0.2);
+}
+footer strong {
+  color: var(--texto-principal);
+  font-weight: 500;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  section { padding: 4rem 1rem; }
+  .grid-9 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .timeline { padding-left: 1.5rem; }
+  .privacy-note { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .hook { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .card, .glass-card { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="aurora-bg"></div>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <h1>Fundamentos de IA y Big Data<br>en la Comunicaci&oacute;n</h1>
+  <p class="subtitle">Semana 1 &middot; Introducci&oacute;n a la IA: conceptos, historia, aplicaciones y herramientas</p>
+  <div class="hook">&iquest;Humano, IA o ambos?</div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== PARTE 1: ¿QUÉ ES LA IA? ========== -->
+<section class="def-section reveal" id="que-es-ia">
+  <h2>&iquest;Qu&eacute; es la inteligencia artificial?</h2>
+  <div class="glass-card">
+    <p>Sistemas capaces de realizar tareas asociadas con reconocimiento de patrones, predicci&oacute;n, generaci&oacute;n de contenido o toma de decisiones asistida.</p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== PARTE 2: EVOLUCIÓN HISTÓRICA ========== -->
+<section class="reveal" id="evolucion">
+  <h2>Evoluci&oacute;n hist&oacute;rica de la IA</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>A&ntilde;os 50 &mdash; Surgimiento del campo</h3>
+      <p>Nace la IA como disciplina acad&eacute;mica. Se plantean las primeras pruebas de razonamiento mec&aacute;nico y se sue&ntilde;a con m&aacute;quinas que piensen.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>D&eacute;cadas 60&ndash;70 &mdash; Sistemas expertos</h3>
+      <p>Programas que emulan el conocimiento de especialistas humanos en dominios espec&iacute;ficos, usando reglas l&oacute;gicas codificadas a mano.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>D&eacute;cadas 80&ndash;90 &mdash; Expansi&oacute;n del Machine Learning</h3>
+      <p>La IA deja de depender solo de reglas programadas y comienza a aprender patrones directamente de los datos mediante algoritmos estad&iacute;sticos.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>A&ntilde;os 2000&ndash;2010 &mdash; Disponibilidad de Big Data</h3>
+      <p>La masiva recolecci&oacute;n de datos digitales alimenta modelos m&aacute;s complejos, impulsando el aprendizaje profundo y la anal&iacute;tica predictiva.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2020 en adelante &mdash; Auge de la IA generativa</h3>
+      <p>Modelos capaces de crear texto, imagen, audio y video nuevo a partir de instrucciones, democratizando el acceso a herramientas creativas de IA.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== PARTE 2: NO TODO ES IA ========== -->
+<section class="reveal" id="no-todo-es-ia">
+  <h2>No todo es IA</h2>
+  <div class="grid-4">
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+      <h3>IA</h3>
+      <p>Sistemas que simulan capacidades cognitivas humanas como el aprendizaje, el razonamiento y la percepci&oacute;n.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg></div>
+      <h3>Automatizaci&oacute;n</h3>
+      <p>Reglas fijas y predefinidas que ejecutan tareas repetitivas. No siempre es IA: no aprende ni se adapta.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-7"/></svg></div>
+      <h3>Machine Learning</h3>
+      <p>Rama de la IA que aprende patrones directamente de los datos, mejorando su rendimiento con la experiencia.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <h3>IA Generativa</h3>
+      <p>Crea contenido nuevo e in&eacute;dito &mdash;texto, imagen, audio, video&mdash; a partir de lo aprendido en su entrenamiento.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== PARTE 3: APLICACIONES ========== -->
+<section class="reveal" id="aplicaciones">
+  <h2>Aplicaciones de la IA en comunicaci&oacute;n y dise&ntilde;o</h2>
+  <div class="grid-9">
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+      <h3>Generaci&oacute;n y edici&oacute;n de im&aacute;genes</h3>
+      <p>Crea y retoca visuales profesionales en segundos.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <h3>Redacci&oacute;n de textos</h3>
+      <p>Asiste en la escritura de copy, art&iacute;culos y guiones.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+      <h3>An&aacute;lisis de datos</h3>
+      <p>Procesa grandes vol&uacute;menes para extraer insights.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <h3>Clasificaci&oacute;n de contenidos</h3>
+      <p>Organiza y etiqueta informaci&oacute;n autom&aacute;ticamente.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <h3>Personalizaci&oacute;n de campa&ntilde;as</h3>
+      <p>Adapta mensajes a cada segmento de audiencia.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+      <h3>Transcripci&oacute;n</h3>
+      <p>Convierte audio hablado en texto editable.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
+      <h3>S&iacute;ntesis de voz</h3>
+      <p>Genera locuciones realistas a partir de texto.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>Atenci&oacute;n automatizada</h3>
+      <p>Responde consultas y gu&iacute;a a usuarios 24/7.</p>
+    </div>
+    <div class="card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>An&aacute;lisis de audiencias</h3>
+      <p>Comportamiento, preferencias y tendencias.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== PARTE 4: CATEGORÍAS DE HERRAMIENTAS ========== -->
+<section class="reveal" id="categorias">
+  <h2>Categor&iacute;as de herramientas de IA</h2>
+  <div class="grid-4">
+    <div class="card tool-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <h3>Generaci&oacute;n de texto</h3>
+      <p class="task">Redacta, resume, traduce y adapta tono.</p>
+      <p class="example">Ejemplo: redacci&oacute;n de propuestas creativas y guiones publicitarios.</p>
+    </div>
+    <div class="card tool-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+      <h3>Generaci&oacute;n de imagen</h3>
+      <p class="task">Crea, edita y var&iacute;a visuales a partir de descripciones.</p>
+      <p class="example">Ejemplo: bocetos de campa&ntilde;as y mockups de packaging.</p>
+    </div>
+    <div class="card tool-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+      <h3>Generaci&oacute;n de audio</h3>
+      <p class="task">S&iacute;ntesis de voz, m&uacute;sica y efectos sonoros.</p>
+      <p class="example">Ejemplo: locuciones para spots y podcasts institucionales.</p>
+    </div>
+    <div class="card tool-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+      <h3>Generaci&oacute;n de video</h3>
+      <p class="task">Edici&oacute;n autom&aacute;tica, efectos y generaci&oacute;n de escenas.</p>
+      <p class="example">Ejemplo: reels promocionales y res&uacute;menes de eventos.</p>
+    </div>
+    <div class="card tool-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>Asistentes conversacionales</h3>
+      <p class="task">Di&aacute;logo natural, respuestas contextuales y gu&iacute;a.</p>
+      <p class="example">Ejemplo: chatbots de atenci&oacute;n al cliente en sitios web.</p>
+    </div>
+    <div class="card tool-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+      <h3>Anal&iacute;tica de datos</h3>
+      <p class="task">Clasificaci&oacute;n, segmentaci&oacute;n y predicci&oacute;n.</p>
+      <p class="example">Ejemplo: clasificaci&oacute;n de comentarios por sentimiento en redes.</p>
+    </div>
+    <div class="card tool-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Automatizaci&oacute;n</h3>
+      <p class="task">Flujos de trabajo, disparadores y tareas repetitivas.</p>
+      <p class="example">Ejemplo: publicaci&oacute;n programada y respuestas autom&aacute;ticas.</p>
+    </div>
+    <div class="card tool-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
+      <h3>Accesibilidad</h3>
+      <p class="task">Transcripci&oacute;n, subt&iacute;tulos y adaptaci&oacute;n de formatos.</p>
+      <p class="example">Ejemplo: transcripci&oacute;n y subt&iacute;tulos para contenido accesible.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== PARTE 5: ANALÍTICA Y RIESGOS ========== -->
+<section class="reveal" id="analitica">
+  <h2>Anal&iacute;tica de datos y seguimiento de audiencias</h2>
+  <div class="glass-card" style="margin-bottom:2rem;">
+    <p style="margin-bottom:1.5rem; max-width:none;">La anal&iacute;tica permite medir el rendimiento de las campa&ntilde;as y comprender c&oacute;mo interact&uacute;a la audiencia con el contenido. Los indicadores clave incluyen:</p>
+    <div class="grid-4">
+      <div class="card" style="padding:1.5rem;">
+        <h3>Intentos</h3>
+        <p>Cantidad de veces que los usuarios intentan completar una acci&oacute;n objetivo.</p>
+      </div>
+      <div class="card" style="padding:1.5rem;">
+        <h3>Tiempos de resoluci&oacute;n</h3>
+        <p>Duraci&oacute;n promedio para resolver una consulta o completar una tarea.</p>
+      </div>
+      <div class="card" style="padding:1.5rem;">
+        <h3>Interacciones</h3>
+        <p>Clics, compartidos, comentarios y reacciones que genera el contenido.</p>
+      </div>
+      <div class="card" style="padding:1.5rem;">
+        <h3>Alcance</h3>
+        <p>N&uacute;mero de personas expuestas al mensaje y su penetraci&oacute;n demogr&aacute;fica.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem; max-width:none;">Estos datos se utilizan para ajustar estrategias, optimizar recursos, identificar p&uacute;blicos de alto valor y mejorar la efectividad de cada campa&ntilde;a en tiempo real.</p>
+  </div>
+  <div class="privacy-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <p><strong>Privacidad y anonimizaci&oacute;n:</strong> Los datos personales deben anonimizarse antes del an&aacute;lisis agregado. Es fundamental respetar las regulaciones de protecci&oacute;n de datos, obtener consentimiento informado y garantizar que ning&uacute;n individuo pueda ser identificado a partir de los informes publicados.</p>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="reveal" id="riesgos">
+  <h2>Riesgos &eacute;ticos del uso de IA</h2>
+  <div class="grid-3">
+    <div class="card alert-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <h3>Sesgos</h3>
+      <p>La IA puede reproducir y amplificar prejuicios presentes en los datos de entrenamiento.</p>
+      <div class="recommendation">Recomendaci&oacute;n: audita regularmente los resultados con equipos diversos y datos representativos.</div>
+    </div>
+    <div class="card alert-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Privacidad</h3>
+      <p>El uso de datos personales sin consentimiento puede vulnerar derechos fundamentales.</p>
+      <div class="recommendation">Recomendaci&oacute;n: anonimiza los datos y cumple con las normativas de protecci&oacute;n vigentes.</div>
+    </div>
+    <div class="card alert-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></svg></div>
+      <h3>Copyright</h3>
+      <p>La IA puede generar contenido que infringe derechos de autor o plagia obras ajenas.</p>
+      <div class="recommendation">Recomendaci&oacute;n: verifica la originalidad y atribuye correctamente las fuentes utilizadas.</div>
+    </div>
+    <div class="card alert-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+      <h3>Errores</h3>
+      <p>Alucinaciones y respuestas incorrectas pueden difundir informaci&oacute;n falsa.</p>
+      <div class="recommendation">Recomendaci&oacute;n: contrasta siempre la informaci&oacute;n generada con fuentes confiables.</div>
+    </div>
+    <div class="card alert-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></div>
+      <h3>Dependencia</h3>
+      <p>El uso excesivo de IA puede atrofiar el pensamiento cr&iacute;tico y la creatividad humana.</p>
+      <div class="recommendation">Recomendaci&oacute;n: usa la IA como asistente, no como reemplazo del juicio profesional.</div>
+    </div>
+    <div class="card alert-card">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <h3>Desinformaci&oacute;n</h3>
+      <p>La generaci&oacute;n automatizada facilita la creaci&oacute;n de noticias falsas a escala masiva.</p>
+      <div class="recommendation">Recomendaci&oacute;n: etiqueta el contenido generado por IA y verifica antes de publicar.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== PARTE 6: AUTOMATIZACIÓN ========== -->
+<section class="reveal" id="automatizacion">
+  <h2>Automatizaci&oacute;n y asistentes conversacionales</h2>
+  <div class="glass-card" style="margin-bottom:3rem;">
+    <p style="max-width:none; font-size:1.1rem;">Un <strong>chatbot</strong> es un programa de inteligencia artificial dise&ntilde;ado para simular una conversaci&oacute;n humana a trav&eacute;s de texto o voz. Su funci&oacute;n principal es guiar a los usuarios paso a paso en la resoluci&oacute;n de tareas, respondiendo preguntas, recolectando informaci&oacute;n y ofreciendo recomendaciones basadas en el contexto de la interacci&oacute;n.</p>
+  </div>
+
+  <div class="practice-block practice-good">
+    <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Buenas pr&aacute;cticas</h3>
+    <ul>
+      <li><strong>Aceptar variantes de formato</strong> &mdash; Un buen asistente entiende "0 4 2", "cuatro-dos-cero" o cualquier variante sin frustrar al usuario.</li>
+      <li><strong>Retroalimentaci&oacute;n precisa y honesta</strong> &mdash; Indica claramente qu&eacute; se logr&oacute;, qu&eacute; falta y c&oacute;mo corregirlo, sin afirmar lo que no es cierto.</li>
+      <li><strong>Supervisi&oacute;n humana</strong> &mdash; Siempre debe existir un humano disponible para casos complejos o cuando el bot alcanza sus l&iacute;mites.</li>
+    </ul>
+  </div>
+
+  <div class="practice-block practice-bad">
+    <h3><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9800" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Se&ntilde;ales de alerta</h3>
+    <ul>
+      <li><strong>Rigidez que frustra</strong> &mdash; Cuando el bot solo acepta una &uacute;nica forma de respuesta y rechaza todo lo dem&aacute;s.</li>
+      <li><strong>Falsa seguridad del tipo "&iexcl;casi!"</strong> &mdash; Mensajes que simulan &eacute;xito cuando en realidad la tarea fall&oacute; o qued&oacute; incompleta.</li>
+      <li><strong>Pistas autom&aacute;ticas falsas</strong> &mdash; Sugerencias generadas sin contexto real que confunden m&aacute;s que ayudan.</li>
+      <li><strong>Tonos de voz que apuran</strong> &mdash; Respuestas r&aacute;pidas y agresivas que generan ansiedad en lugar de claridad.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== PARTE 7: ACCESIBILIDAD, UNESCO Y REFLEXIÓN ========== -->
+<section class="reveal" id="accesibilidad">
+  <h2>Accesibilidad, transcripciones y subt&iacute;tulos</h2>
+  <div class="glass-card">
+    <p style="max-width:none; margin-bottom:1.5rem;">La accesibilidad digital garantiza que todos los usuarios, independientemente de sus capacidades, puedan acceder al contenido. La IA puede ayudar a adaptar materiales a varios formatos equivalentes, pero es crucial no perder la <strong>esencia del desaf&iacute;o</strong> en el proceso.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <h3>Formatos equivalentes</h3>
+        <p>Adapta el contenido a audio, texto, video o im&aacute;genes sin eliminar el reto ni la profundidad del mensaje original.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+        <h3>Describir matices</h3>
+        <p>En transcripciones y subt&iacute;tulos, incluye ritmo, pausas, tono y elementos no verbales que enriquecen la comprensi&oacute;n.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/></svg></div>
+        <h3>Evitar saturaci&oacute;n textual</h3>
+        <p>El exceso de texto en pantalla dificulta la lectura. Prioriza la claridad visual y el espacio en blanco como aliados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<section class="reveal" id="unesco">
+  <h2>Principios &eacute;ticos UNESCO para la IA</h2>
+  <div class="unesco-grid">
+    <div class="card unesco-card">
+      <div class="principle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>Transparencia</h3>
+      <p>Los sistemas de IA deben ser explicables y sus decisiones comprensibles para los usuarios.</p>
+    </div>
+    <div class="card unesco-card">
+      <div class="principle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <h3>Equidad</h3>
+      <p>La IA debe beneficiar a toda la sociedad, reduciendo brechas y evitando discriminaci&oacute;n.</p>
+    </div>
+    <div class="card unesco-card">
+      <div class="principle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Protecci&oacute;n de la privacidad</h3>
+      <p>Los datos personales deben resguardarse con est&aacute;ndares rigurosos de seguridad y consentimiento.</p>
+    </div>
+    <div class="card unesco-card">
+      <div class="principle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 12l3 3 7-7"/></svg></div>
+      <h3>Sostenibilidad</h3>
+      <p>El desarrollo de IA debe considerar su impacto ambiental y social a largo plazo.</p>
+    </div>
+    <div class="card unesco-card">
+      <div class="principle-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h3>Supervisi&oacute;n humana</h3>
+      <p>Siempre debe existir un ser humano con capacidad de intervenci&oacute;n sobre decisiones automatizadas.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== REFLEXIÓN ========== -->
+<section class="reflection reveal" id="reflexion">
+  <h2>Reflexi&oacute;n</h2>
+  <div class="quote">
+    &ldquo;El uso cr&iacute;tico, creativo y &eacute;tico de la inteligencia artificial no es una opci&oacute;n: es la &uacute;nica forma de construir una comunicaci&oacute;n que respete a las personas, ampl&iacute;e nuestras capacidades y preserve lo que nos hace humanos.&rdquo;
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <strong>Angelo David Ramos Pulgar</strong> alias <strong>Nathan</strong><br>
+  Fundamentos de IA y Big Data en la Comunicaci&oacute;n &mdash; 2026
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
